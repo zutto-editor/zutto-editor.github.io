@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Zutto Editor — Travel, Gaming &amp; Fitness Video Editing</title>
-<meta name="description" content="Video editing portfolio for travel, gaming and fitness creators. Real edits, custom thumbnails, pacing and sound design that keep viewers watching.">
+<meta name="description" content="Video editing portfolio for travel, gaming, fitness and commentary creators. Real edits, custom thumbnails, pacing and sound design that keep viewers watching.">
 <meta property="og:title" content="Zutto Editor — Travel, Gaming &amp; Fitness">
-<meta property="og:description" content="Edits that keep viewers watching. Real portfolio work for travel, gaming and fitness creators.">
+<meta property="og:description" content="Edits that keep viewers watching. Real portfolio work for travel, gaming, fitness and commentary creators.">
 <meta property="og:type" content="website">
 <style>
 :root{--bg:#05070f;--panel:#0b1020;--line:#ffffff22;--text:#f6f8ff;--muted:#aab4d6;--blue:#3157ff;--cyan:#55d6ff;--violet:#a855f7;--lime:#a3e635}
@@ -40,16 +40,20 @@ h2{font-size:clamp(2rem,4.5vw,3.5rem);line-height:1.05;letter-spacing:-.04em;mar
 .card{overflow:hidden;border:1px solid var(--line);border-radius:24px;background:linear-gradient(180deg,#131b35,#0b1020);transition:.25s}
 .card:hover{transform:translateY(-4px);border-color:#5b83ff88;box-shadow:0 24px 60px #0009}
 .card[hidden]{display:none}
-/* Custom thumbnails: real video frame + designed overlay. Click loads the player. */
+/* Custom thumbnails: real video frame + designed English overlay. Click loads the player. */
 .thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;cursor:pointer;background:#000;color:#fff;font:inherit;text-align:left;overflow:hidden}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%;transition:transform .5s ease,filter .5s ease}
 .thumb:hover img,.thumb:focus-visible img{transform:scale(1.07);filter:saturate(1.15)}
+/* YouTube cover: zoom into the artwork so the English overlay is the headline. */
+.thumb.yt img{transform:scale(1.55);transform-origin:50% 0}
+.thumb.yt:hover img,.thumb.yt:focus-visible img{transform:scale(1.63)}
 .thumb:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#05070f66 0%,transparent 38%,transparent 45%,#05070fe8 100%)}
 .thumb:after{content:"";position:absolute;inset:0;z-index:1;box-shadow:inset 0 0 0 1px #ffffff2b;pointer-events:none}
 .badge{position:absolute;z-index:2;top:14px;left:14px;padding:6px 11px;border-radius:999px;background:#05070fb8;border:1px solid #ffffff44;backdrop-filter:blur(6px);font-size:.72rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
 .card[data-cat="travel"] .badge{color:var(--cyan)}
 .card[data-cat="gaming"] .badge{color:#e9d5ff}
 .card[data-cat="fitness"] .badge{color:var(--lime)}
+.card[data-cat="commentary"] .badge{color:#fda4af}
 .quality{position:absolute;z-index:2;top:14px;right:14px;padding:6px 10px;border-radius:8px;background:#05070fb8;border:1px solid #ffffff44;font-size:.72rem;font-weight:900;letter-spacing:.08em}
 .thumb-title{position:absolute;z-index:2;left:16px;right:76px;bottom:14px;font-size:clamp(1.25rem,2vw,1.6rem);font-weight:950;line-height:1.05;letter-spacing:-.02em;text-transform:uppercase;text-shadow:0 3px 18px #000}
 .thumb-title small{display:block;margin-top:6px;font-size:.72rem;font-weight:900;letter-spacing:.16em;color:#ffffffcc}
@@ -73,18 +77,25 @@ footer{padding:34px 0 48px;color:var(--muted);border-top:1px solid var(--line)}
 <main id="top">
 <section class="hero"><div class="wrap">
 <img class="avatar" src="https://unavatar.io/x/kkzutto" alt="Zutto's profile photo (@kkzutto) on X">
-<div class="pills"><span class="pill">✈️ Travel</span><span class="pill">🎮 Gaming</span><span class="pill">💪 Fitness</span><span class="pill">Premiere Pro</span><span class="pill">After Effects</span></div>
+<div class="pills"><span class="pill">✈️ Travel</span><span class="pill">🎮 Gaming</span><span class="pill">💪 Fitness</span><span class="pill">🎬 Commentary</span><span class="pill">Premiere Pro</span><span class="pill">After Effects</span></div>
 <h1>Edits that keep viewers <em>watching.</em></h1>
-<p class="lead">A real editing portfolio for travel, gaming and fitness creators — pacing, sound design and a polished finish, from the first cut to final delivery.</p>
+<p class="lead">A real editing portfolio for travel, gaming, fitness and commentary creators — pacing, sound design and a polished finish, from the first cut to final delivery.</p>
 <div class="actions"><a class="btn" href="#work">Watch real work</a><a class="btn ghost" href="https://x.com/kkzutto">@kkzutto on X</a></div>
 </div></section>
 
 <section id="work"><div class="wrap">
 <div class="eyebrow">Edit_Works · Selected work</div>
 <h2>Portfolio by category</h2>
-<p class="sub">Real edited videos with custom thumbnails. Pick a filter — travel (the Alex series), gaming or fitness — and click any thumbnail to play the edit right here.</p>
-<div class="filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="travel">✈️ Travel</button><button class="filter" data-filter="gaming">🎮 Gaming</button><button class="filter" data-filter="fitness">💪 Fitness</button></div>
+<p class="sub">Real edited videos with custom English thumbnails. Pick a filter — commentary, travel (the Alex series), gaming or fitness — and click any thumbnail to play the edit right here.</p>
+<div class="filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="commentary">🎬 Commentary</button><button class="filter" data-filter="travel">✈️ Travel</button><button class="filter" data-filter="gaming">🎮 Gaming</button><button class="filter" data-filter="fitness">💪 Fitness</button></div>
 <div class="grid">
+
+<article class="card" data-cat="commentary">
+<button class="thumb yt" data-youtube="wzaS07FZdg0" data-start="256" data-title="Netflix Made This Series Even More Twisted" aria-label="Play video on YouTube: Netflix Made This Series Even More Twisted">
+<img loading="lazy" src="https://i.ytimg.com/vi/wzaS07FZdg0/maxresdefault.jpg" alt="Custom English thumbnail for Netflix Made This Series Even More Twisted">
+<span class="badge">🎬 Commentary · YouTube</span><span class="quality">30:35</span>
+<span class="thumb-title">Netflix Made It Even More Twisted ☠️<small>Watch on YouTube · starts at 4:16</small></span><span class="play">▶</span></button>
+<div class="card-body"><span class="tag">🎬 Commentary · Quarto Do Caio</span><h3>Netflix Made This Series Even More Twisted</h3><p>A long-form commentary edit for YouTube — pacing, memes and sound design that hold attention for 30 minutes.</p></div></article>
 
 <article class="card" data-cat="travel">
 <button class="thumb" data-video="1EJUyNwSDllGbHnxvjjMwv0PVDuGSTFzu" data-title="Alex 06 — The Plastic Stool Rule" aria-label="Play video: The Plastic Stool Rule">
@@ -150,7 +161,7 @@ footer{padding:34px 0 48px;color:var(--muted);border-top:1px solid var(--line)}
 <div class="card-body"><span class="tag">💪 Fitness · Sport</span><h3>Golf Simulator</h3><p>Sport and performance with clean cuts and easy-to-follow action.</p></div></article>
 
 </div>
-<p class="note">Every video comes from the public Edit_Works folder on Google Drive and plays right here — just click a thumbnail.</p>
+<p class="note">Videos play right here — just click a thumbnail. Drive edits come from the public Edit_Works folder; the commentary video plays from YouTube.</p>
 </div></section>
 
 <section id="services"><div class="wrap">
@@ -174,16 +185,16 @@ footer{padding:34px 0 48px;color:var(--muted);border-top:1px solid var(--line)}
 
 <section id="about"><div class="wrap">
 <div class="eyebrow">About</div><h2>Hi, I'm Zutto</h2>
-<p class="sub">Video editor and motion designer for travel, gaming and fitness creators. I work in Premiere Pro, After Effects and Photoshop, with close attention to pacing, sound and finish. Find me on X as <a href="https://x.com/kkzutto" style="color:#9db4ff;font-weight:750">@kkzutto</a>.</p>
+<p class="sub">Video editor and motion designer for travel, gaming, fitness and commentary creators. I work in Premiere Pro, After Effects and Photoshop, with close attention to pacing, sound and finish. Find me on X as <a href="https://x.com/kkzutto" style="color:#9db4ff;font-weight:750">@kkzutto</a>.</p>
 </div></section>
 
 <section id="contact"><div class="wrap"><div class="cta">
 <div class="eyebrow">Contact</div><h2>Let's make your next video?</h2>
-<p class="sub" style="margin:0 auto 26px">Send your channel link, your niche (travel, gaming or fitness), the length, your ideal deadline and style references.</p>
+<p class="sub" style="margin:0 auto 26px">Send your channel link, your niche (travel, gaming, fitness or commentary), the length, your ideal deadline and style references.</p>
 <div class="actions"><a class="btn" href="https://x.com/kkzutto">Message me on X · @kkzutto</a><a class="btn ghost" href="https://github.com/zutto-editor">GitHub</a></div>
 </div></div></section>
 </main>
-<footer><div class="wrap">© 2026 Zutto Editor · Travel · Gaming · Fitness · Brazil (GMT-3)</div></footer>
+<footer><div class="wrap">© 2026 Zutto Editor · Travel · Gaming · Fitness · Commentary · Brazil (GMT-3)</div></footer>
 <script>
 document.querySelectorAll('.filter').forEach(function(b){b.addEventListener('click',function(){
   document.querySelectorAll('.filter').forEach(function(x){x.classList.remove('active')});
@@ -191,12 +202,16 @@ document.querySelectorAll('.filter').forEach(function(b){b.addEventListener('cli
   var f=b.dataset.filter;
   document.querySelectorAll('.card').forEach(function(c){c.hidden=f!=='all'&&c.dataset.cat!==f});
 })});
-// Custom thumbnail -> load the Drive player only on click (faster page, designed cover first).
+// Custom thumbnail -> load the player only on click (faster page, designed cover first).
 document.querySelectorAll('.thumb').forEach(function(t){t.addEventListener('click',function(){
   var frame=document.createElement('iframe');
-  frame.src='https://drive.google.com/file/d/'+t.dataset.video+'/preview';
+  if(t.dataset.youtube){
+    frame.src='https://www.youtube-nocookie.com/embed/'+t.dataset.youtube+'?start='+(t.dataset.start||0)+'&autoplay=1&rel=0';
+  }else{
+    frame.src='https://drive.google.com/file/d/'+t.dataset.video+'/preview';
+  }
   frame.title=t.dataset.title;
-  frame.allow='autoplay; fullscreen';
+  frame.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';
   frame.allowFullscreen=true;
   t.replaceWith(frame);
 })});
